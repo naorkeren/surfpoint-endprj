@@ -1,0 +1,274 @@
+### LiveCams API Testing
+### Test the complete LiveCams system with validation
+
+### Setup: Get beach ID for testing
+GET http://localhost:5500/api/beaches
+Authorization: Bearer {{userToken}}
+
+### 1. Test GET all livecams (public)
+GET http://localhost:5500/api/livecams
+Authorization: Bearer {{userToken}}
+
+### 2. Test GET livecams for specific beach (public)
+GET http://localhost:5500/api/livecams?beachId={{beachId}}
+Authorization: Bearer {{userToken}}
+
+### 3. Test GET with invalid beachId (should return 400)
+GET http://localhost:5500/api/livecams?beachId=invalid_beach_id
+Authorization: Bearer {{userToken}}
+
+### Admin LiveCam Management
+
+### 4. Test POST - Create YouTube livecam (valid)
+POST http://localhost:5500/api/livecams
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "beachId": "{{beachId}}",
+  "streamUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+  "provider": "youtube",
+  "title": "מצלמה חיה - חוף הצפון",
+  "description": "מצלמה חיה המציגה את התנאים בחוף הצפון בזמן אמת",
+  "isActive": true
+}
+
+### 5. Test POST - YouTube URL conversion (should convert to embed)
+POST http://localhost:5500/api/livecams
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "beachId": "{{beachId}}",
+  "streamUrl": "https://youtu.be/dQw4w9WgXcQ",
+  "provider": "youtube",
+  "title": "מצלמה YouTube קצרה"
+}
+
+### 6. Test POST - Invalid YouTube domain (should return 400)
+POST http://localhost:5500/api/livecams
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "beachId": "{{beachId}}",
+  "streamUrl": "https://bad-domain.com/watch?v=dQw4w9WgXcQ",
+  "provider": "youtube"
+}
+
+### 7. Test POST - Valid YouTube embed URL
+POST http://localhost:5500/api/livecams
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "beachId": "{{beachId}}",
+  "streamUrl": "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ",
+  "provider": "youtube",
+  "title": "מצלמה YouTube Embed",
+  "isActive": true
+}
+
+### 8. Test POST - Custom stream URL
+POST http://localhost:5500/api/livecams
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "beachId": "{{beachId}}",
+  "streamUrl": "https://example.com/stream/beach-cam",
+  "provider": "custom",
+  "title": "מצלמה מותאמת אישית"
+}
+
+### 9. Test POST - Vimeo URL
+POST http://localhost:5500/api/livecams
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "beachId": "{{beachId}}",
+  "streamUrl": "https://player.vimeo.com/video/123456789",
+  "provider": "vimeo",
+  "title": "מצלמה Vimeo"
+}
+
+### 10. Test POST - Missing required fields (should return 400)
+POST http://localhost:5500/api/livecams
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "provider": "youtube"
+}
+
+### 11. Test POST - Invalid provider (should return 400)  
+POST http://localhost:5500/api/livecams
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "beachId": "{{beachId}}",
+  "streamUrl": "https://example.com/stream",
+  "provider": "invalid_provider"
+}
+
+### 12. Test POST - Non-existent beach (should return 404)
+POST http://localhost:5500/api/livecams
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "beachId": "507f1f77bcf86cd799439011",
+  "streamUrl": "https://example.com/stream",
+  "provider": "custom"
+}
+
+### 13. Test POST - Upsert logic (update existing)
+### This should update the existing livecam for the beach
+POST http://localhost:5500/api/livecams
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "beachId": "{{beachId}}",
+  "streamUrl": "https://www.youtube-nocookie.com/embed/NEW_VIDEO_ID",
+  "provider": "youtube",
+  "title": "מצלמה מעודכנת",
+  "description": "תיאור מעודכן למצלמה",
+  "isActive": true
+}
+
+### 14. Test PUT - Update specific livecam
+PUT http://localhost:5500/api/livecams/{{livecamId}}
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "streamUrl": "https://www.youtube-nocookie.com/embed/UPDATED_VIDEO",
+  "title": "כותרת מעודכנת",
+  "isActive": false
+}
+
+### 15. Test PUT - Invalid livecam ID (should return 400)
+PUT http://localhost:5500/api/livecams/invalid_id
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "title": "עדכון"
+}
+
+### 16. Test PUT - Non-existent livecam (should return 404)
+PUT http://localhost:5500/api/livecams/507f1f77bcf86cd799439011
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "title": "עדכון"
+}
+
+### 17. Test DELETE - Remove livecam
+DELETE http://localhost:5500/api/livecams/{{livecamId}}
+Authorization: Bearer {{adminToken}}
+
+### 18. Test DELETE - Invalid ID (should return 400)
+DELETE http://localhost:5500/api/livecams/invalid_id
+Authorization: Bearer {{adminToken}}
+
+### 19. Test DELETE - Non-existent livecam (should return 404)
+DELETE http://localhost:5500/api/livecams/507f1f77bcf86cd799439011
+Authorization: Bearer {{adminToken}}
+
+### Authorization Tests
+
+### 20. Test POST without admin role (should return 403)
+POST http://localhost:5500/api/livecams
+Authorization: Bearer {{userToken}}
+Content-Type: application/json
+
+{
+  "beachId": "{{beachId}}",
+  "streamUrl": "https://example.com/stream",
+  "provider": "custom"
+}
+
+### 21. Test PUT without admin role (should return 403)
+PUT http://localhost:5500/api/livecams/{{livecamId}}
+Authorization: Bearer {{userToken}}
+Content-Type: application/json
+
+{
+  "title": "Unauthorized update"
+}
+
+### 22. Test DELETE without admin role (should return 403)
+DELETE http://localhost:5500/api/livecams/{{livecamId}}
+Authorization: Bearer {{userToken}}
+
+### 23. Test POST without authentication (should return 401)
+POST http://localhost:5500/api/livecams
+Content-Type: application/json
+
+{
+  "beachId": "{{beachId}}",
+  "streamUrl": "https://example.com/stream"
+}
+
+### Validation Edge Cases
+
+### 24. Test very long title (should return 400)
+POST http://localhost:5500/api/livecams
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "beachId": "{{beachId}}",
+  "streamUrl": "https://example.com/stream",
+  "provider": "custom",
+  "title": "This is a very long title that exceeds the maximum allowed length of 100 characters and should be rejected by the validation system because it's too long and would cause issues with storage and display in the user interface"
+}
+
+### 25. Test very long description (should return 400)
+POST http://localhost:5500/api/livecams
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "beachId": "{{beachId}}",
+  "streamUrl": "https://example.com/stream",
+  "provider": "custom",
+  "description": "This is an extremely long description that far exceeds the 500 character limit set for descriptions in our livecam system. This validation test is designed to ensure that our backend properly rejects descriptions that are too lengthy and would cause issues with our database storage, API responses, and frontend display. The description field should be concise and informative, providing users with essential information about the live camera feed without overwhelming them with excessive text that would detract from the user experience and potentially cause layout issues in our responsive design."
+}
+
+### 26. Test HTTP URL for YouTube (should return 400)
+POST http://localhost:5500/api/livecams
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "beachId": "{{beachId}}",
+  "streamUrl": "http://www.youtube.com/embed/dQw4w9WgXcQ",
+  "provider": "youtube"
+}
+
+### 27. Test YouTube URL without embed path (should return 400)
+POST http://localhost:5500/api/livecams
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "beachId": "{{beachId}}",
+  "streamUrl": "https://www.youtube.com/channel/UCuAXFkgsw1L7xaCfnd5JJOw",
+  "provider": "youtube"
+}
+
+### Final verification
+
+### 28. Verify all livecams after tests
+GET http://localhost:5500/api/livecams
+Authorization: Bearer {{userToken}}
+
+### 29. Verify specific beach livecam
+GET http://localhost:5500/api/livecams?beachId={{beachId}}
+Authorization: Bearer {{userToken}}

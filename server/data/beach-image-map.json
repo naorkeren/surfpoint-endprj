@@ -1,0 +1,210 @@
+[
+  {
+    "name": "Acre Beach",
+    "slug": "acre-beach",
+    "image": {
+      "publicId": "acre-beach",
+      "url": "https://res.cloudinary.com/dyzxyisbo/image/upload/v1234567890/surfpoint/beaches/acre-beach.jpg"
+    }
+  },
+  {
+    "name": "Bat Galim Beach",
+    "slug": "bat-galim-beach",
+    "image": {
+      "publicId": "bat-galim-beach",
+      "url": "https://res.cloudinary.com/dyzxyisbo/image/upload/v1234567890/surfpoint/beaches/bat-galim-beach.jpg"
+    }
+  },
+  {
+    "name": "Bat Yam Beach",
+    "slug": "bat-yam-beach",
+    "image": {
+      "publicId": "bat-yam-beach",
+      "url": "https://res.cloudinary.com/dyzxyisbo/image/upload/v1234567890/surfpoint/beaches/bat-yam-beach.jpg"
+    }
+  },
+  {
+    "name": "Dado Beach",
+    "slug": "dado-beach",
+    "image": {
+      "publicId": "dado-beach",
+      "url": "https://res.cloudinary.com/dyzxyisbo/image/upload/v1234567890/surfpoint/beaches/dado-beach.jpg"
+    }
+  },
+  {
+    "name": "Dor Beach",
+    "slug": "dor-beach",
+    "image": {
+      "publicId": "dor-beach",
+      "url": "https://res.cloudinary.com/dyzxyisbo/image/upload/v1234567890/surfpoint/beaches/dor-beach.jpg"
+    }
+  },
+  {
+    "name": "Frishman Beach",
+    "slug": "frishman-beach",
+    "image": {
+      "publicId": "frishman-beach",
+      "url": "https://res.cloudinary.com/dyzxyisbo/image/upload/v1234567890/surfpoint/beaches/frishman-beach.jpg"
+    }
+  },
+  {
+    "name": "Gordon Beach",
+    "slug": "gordon-beach",
+    "image": {
+      "publicId": "gordon-beach",
+      "url": "https://res.cloudinary.com/dyzxyisbo/image/upload/v1234567890/surfpoint/beaches/gordon-beach.jpg"
+    }
+  },
+  {
+    "name": "HaDromi Beach",
+    "slug": "hadromi-beach",
+    "image": {
+      "publicId": "hadromi-beach",
+      "url": "https://res.cloudinary.com/dyzxyisbo/image/upload/v1234567890/surfpoint/beaches/hadromi-beach.jpg"
+    }
+  },
+  {
+    "name": "HaKshatut",
+    "slug": "hakshatut",
+    "image": {
+      "publicId": "hakshatut",
+      "url": "https://res.cloudinary.com/dyzxyisbo/image/upload/v1234567890/surfpoint/beaches/hakshatut.jpg"
+    }
+  },
+  {
+    "name": "HaTzuk Beach",
+    "slug": "hatzuk-beach",
+    "image": {
+      "publicId": "hatzuk-beach",
+      "url": "https://res.cloudinary.com/dyzxyisbo/image/upload/v1234567890/surfpoint/beaches/hatzuk-beach.jpg"
+    }
+  },
+  {
+    "name": "HaTzuk North Beach",
+    "slug": "hatzuk-north-beach",
+    "image": {
+      "publicId": "hatzuk-north-beach",
+      "url": "https://res.cloudinary.com/dyzxyisbo/image/upload/v1234567890/surfpoint/beaches/hatzuk-north-beach.jpg"
+    }
+  },
+  {
+    "name": "HaTzuk South Beach",
+    "slug": "hatzuk-south-beach",
+    "image": {
+      "publicId": "hatzuk-south-beach",
+      "url": "https://res.cloudinary.com/dyzxyisbo/image/upload/v1234567890/surfpoint/beaches/hatzuk-south-beach.jpg"
+    }
+  },
+  {
+    "name": "HaZahav Beach",
+    "slug": "hazahav-beach",
+    "image": {
+      "publicId": "hazahav-beach",
+      "url": "https://res.cloudinary.com/dyzxyisbo/image/upload/v1234567890/surfpoint/beaches/hazahav-beach.jpg"
+    }
+  },
+  {
+    "name": "Habonim Beach",
+    "slug": "habonim-beach",
+    "image": {
+      "publicId": "habonim-beach",
+      "url": "https://res.cloudinary.com/dyzxyisbo/image/upload/v1234567890/surfpoint/beaches/habonim-beach.jpg"
+    }
+  },
+  {
+    "name": "Havatzelet Beach",
+    "slug": "havatzelet-beach",
+    "image": {
+      "publicId": "havatzelet-beach",
+      "url": "https://res.cloudinary.com/dyzxyisbo/image/upload/v1234567890/surfpoint/beaches/havatzelet-beach.jpg"
+    }
+  },
+  {
+    "name": "Hilton Beach",
+    "slug": "hilton-beach",
+    "image": {
+      "publicId": "hilton-beach",
+      "url": "https://res.cloudinary.com/dyzxyisbo/image/upload/v1234567890/surfpoint/beaches/hilton-beach.jpg"
+    }
+  },
+  {
+    "name": "Kiryat Haim Beach",
+    "slug": "kiryat-haim-beach",
+    "image": {
+      "publicId": "kiryat-haim-beach",
+      "url": "https://res.cloudinary.com/dyzxyisbo/image/upload/v1234567890/surfpoint/beaches/kiryat-haim-beach.jpg"
+    }
+  },
+  {
+    "name": "Manao Beach",
+    "slug": "manao-beach",
+    "image": {
+      "publicId": "manao-beach",
+      "url": "https://res.cloudinary.com/dyzxyisbo/image/upload/v1234567890/surfpoint/beaches/manao-beach.jpg"
+    }
+  },
+  {
+    "name": "Mikhmoret Beach",
+    "slug": "mikhmoret-beach",
+    "image": {
+      "publicId": "mikhmoret-beach",
+      "url": "https://res.cloudinary.com/dyzxyisbo/image/upload/v1234567890/surfpoint/beaches/mikhmoret-beach.jpg"
+    }
+  },
+  {
+    "name": "Olga Beach",
+    "slug": "olga-beach",
+    "image": {
+      "publicId": "olga-beach",
+      "url": "https://res.cloudinary.com/dyzxyisbo/image/upload/v1234567890/surfpoint/beaches/olga-beach.jpg"
+    }
+  },
+  {
+    "name": "Palmachim Beach",
+    "slug": "palmachim-beach",
+    "image": {
+      "publicId": "palmachim-beach",
+      "url": "https://res.cloudinary.com/dyzxyisbo/image/upload/v1234567890/surfpoint/beaches/palmachim-beach.jpg"
+    }
+  },
+  {
+    "name": "Poleg Beach",
+    "slug": "poleg-beach",
+    "image": {
+      "publicId": "poleg-beach",
+      "url": "https://res.cloudinary.com/dyzxyisbo/image/upload/v1234567890/surfpoint/beaches/poleg-beach.jpg"
+    }
+  },
+  {
+    "name": "Rosh HaNikra Beach",
+    "slug": "rosh-hanikra-beach",
+    "image": {
+      "publicId": "rosh-hanikra-beach",
+      "url": "https://res.cloudinary.com/dyzxyisbo/image/upload/v1234567890/surfpoint/beaches/rosh-hanikra-beach.jpg"
+    }
+  },
+  {
+    "name": "Sanz Beach",
+    "slug": "sanz-beach",
+    "image": {
+      "publicId": "sanz-beach",
+      "url": "https://res.cloudinary.com/dyzxyisbo/image/upload/v1234567890/surfpoint/beaches/sanz-beach.jpg"
+    }
+  },
+  {
+    "name": "Shavei Zion Beach",
+    "slug": "shavei-zion-beach",
+    "image": {
+      "publicId": "shavei-zion-beach",
+      "url": "https://res.cloudinary.com/dyzxyisbo/image/upload/v1234567890/surfpoint/beaches/shavei-zion-beach.jpg"
+    }
+  },
+  {
+    "name": "Tzukey Dalton Beach",
+    "slug": "tzukey-dalton-beach",
+    "image": {
+      "publicId": "tzukey-dalton-beach",
+      "url": "https://res.cloudinary.com/dyzxyisbo/image/upload/v1234567890/surfpoint/beaches/tzukey-dalton-beach.jpg"
+    }
+  }
+]

@@ -1,0 +1,127 @@
+### Notifications API Testing
+### Prerequisites: Admin token and user with favourites set up
+
+### 1. Get current user info
+GET http://localhost:5500/api/users/me
+Authorization: Bearer {{userToken}}
+
+### 2. Add beach to favourites (as user)
+POST http://localhost:5500/api/favourites
+Authorization: Bearer {{userToken}}
+Content-Type: application/json
+
+{
+  "beachId": "{{beachId}}"
+}
+
+### 3. Update user preferences (as user)
+PUT http://localhost:5500/api/users/me
+Authorization: Bearer {{userToken}}
+Content-Type: application/json
+
+{
+  "preferences": {
+    "waveHeight": {
+      "min": 0.8,
+      "max": 2.5
+    },
+    "windSpeedMax": 30,
+    "temperature": {
+      "min": 16,
+      "max": 30
+    }
+  }
+}
+
+### 4. Create matching forecast (as admin) - should trigger notification
+POST http://localhost:5500/api/forecasts
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "beachId": "{{beachId}}",
+  "waveHeight": 1.5,
+  "windSpeed": 20,
+  "temperature": 22,
+  "hourBlockStart": 15,
+  "forecastDate": "2024-12-03T15:00:00Z"
+}
+
+### 5. Create non-matching forecast (as admin) - should NOT trigger notification
+POST http://localhost:5500/api/forecasts
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "beachId": "{{beachId}}",
+  "waveHeight": 3.0,
+  "windSpeed": 40,
+  "temperature": 35,
+  "hourBlockStart": 16,
+  "forecastDate": "2024-12-03T16:00:00Z"
+}
+
+### 6. Create another matching forecast in same bucket (should be deduplicated)
+POST http://localhost:5500/api/forecasts
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "beachId": "{{beachId}}",
+  "waveHeight": 1.2,
+  "windSpeed": 18,
+  "temperature": 20,
+  "hourBlockStart": 17,
+  "forecastDate": "2024-12-03T17:00:00Z"
+}
+
+### 7. Get notifications (as user)
+GET http://localhost:5500/api/notifications?limit=10
+Authorization: Bearer {{userToken}}
+
+### 8. Get unread count (as user)
+GET http://localhost:5500/api/notifications/unread-count
+Authorization: Bearer {{userToken}}
+
+### 9. Mark notification as read (as user)
+PUT http://localhost:5500/api/notifications/{{notificationId}}/read
+Authorization: Bearer {{userToken}}
+
+### 10. Mark all notifications as read (as user)
+PUT http://localhost:5500/api/notifications/mark-all-read
+Authorization: Bearer {{userToken}}
+
+### 11. Delete notification (as user)
+DELETE http://localhost:5500/api/notifications/{{notificationId}}
+Authorization: Bearer {{userToken}}
+
+### 12. Get notifications with cursor pagination
+GET http://localhost:5500/api/notifications?limit=5&cursor=2024-12-03T15:30:00.000Z
+Authorization: Bearer {{userToken}}
+
+### 13. Get only unread notifications
+GET http://localhost:5500/api/notifications?isRead=false
+Authorization: Bearer {{userToken}}
+
+### 14. Update forecast (should also trigger notifications)
+PUT http://localhost:5500/api/forecasts/{{forecastId}}
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "waveHeight": 1.8,
+  "windSpeed": 22,
+  "temperature": 24
+}
+
+### Manual notification creation (admin only)
+POST http://localhost:5500/api/notifications
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "userId": "{{userId}}",
+  "beachId": "{{beachId}}",
+  "message": "הודעה ידנית מהאדמין",
+  "type": "general"
+}

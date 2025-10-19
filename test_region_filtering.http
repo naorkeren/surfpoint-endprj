@@ -1,0 +1,132 @@
+### Region Filtering API Testing
+### Test the complete region filtering and pagination system
+
+### 1. Test basic beaches endpoint without filters
+GET http://localhost:5500/api/beaches
+Authorization: Bearer {{userToken}}
+
+### 2. Test region filtering - צפון
+GET http://localhost:5500/api/beaches?region=צפון
+Authorization: Bearer {{userToken}}
+
+### 3. Test region filtering - מרכז
+GET http://localhost:5500/api/beaches?region=מרכז
+Authorization: Bearer {{userToken}}
+
+### 4. Test region filtering - דרום
+GET http://localhost:5500/api/beaches?region=דרום
+Authorization: Bearer {{userToken}}
+
+### 5. Test invalid region (should return 400)
+GET http://localhost:5500/api/beaches?region=מזרח
+Authorization: Bearer {{userToken}}
+
+### 6. Test pagination with limit
+GET http://localhost:5500/api/beaches?limit=5
+Authorization: Bearer {{userToken}}
+
+### 7. Test pagination with cursor (use name from previous response)
+GET http://localhost:5500/api/beaches?limit=5&cursor=חוף גליל
+Authorization: Bearer {{userToken}}
+
+### 8. Test region + pagination combined
+GET http://localhost:5500/api/beaches?region=צפון&limit=3
+Authorization: Bearer {{userToken}}
+
+### 9. Test region + cursor pagination
+GET http://localhost:5500/api/beaches?region=צפון&limit=3&cursor=חוף נתניה
+Authorization: Bearer {{userToken}}
+
+### 10. Test edge cases - empty region parameter
+GET http://localhost:5500/api/beaches?region=
+Authorization: Bearer {{userToken}}
+
+### 11. Test case sensitivity (should work)
+GET http://localhost:5500/api/beaches?region=צפון
+Authorization: Bearer {{userToken}}
+
+### 12. Test multiple regions (should use last one)
+GET http://localhost:5500/api/beaches?region=צפון&region=מרכז
+Authorization: Bearer {{userToken}}
+
+### 13. Test limit = 0 (edge case)
+GET http://localhost:5500/api/beaches?limit=0
+Authorization: Bearer {{userToken}}
+
+### 14. Test very large limit
+GET http://localhost:5500/api/beaches?limit=1000
+Authorization: Bearer {{userToken}}
+
+### 15. Test invalid cursor
+GET http://localhost:5500/api/beaches?cursor=invalid_cursor_123
+Authorization: Bearer {{userToken}}
+
+### Setup data for testing - Create beaches with different regions (admin only)
+
+### Create beach in צפון
+POST http://localhost:5500/api/beaches
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "name": "חוף עכו",
+  "location": "עכו",
+  "region": "צפון",
+  "description": "חוף יפה בעכו העתיקה",
+  "hasCamera": true
+}
+
+### Create beach in מרכז
+POST http://localhost:5500/api/beaches
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "name": "חוף תל אביב",
+  "location": "תל אביב",
+  "region": "מרכז", 
+  "description": "חוף עירוני פופולרי",
+  "hasCamera": true
+}
+
+### Create beach in דרום
+POST http://localhost:5500/api/beaches
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "name": "חוף אשקלון",
+  "location": "אשקלון",
+  "region": "דרום",
+  "description": "חוף נפלא בדרום",
+  "hasCamera": false
+}
+
+### Create beach without region (should still work)
+POST http://localhost:5500/api/beaches
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "name": "חוף ללא אזור",
+  "location": "מיקום לא ידוע",
+  "description": "חוף בלי הגדרת אזור"
+}
+
+### Verify filtering works after creating test data
+
+### Test צפון region after creating data
+GET http://localhost:5500/api/beaches?region=צפון
+Authorization: Bearer {{userToken}}
+
+### Test מרכז region after creating data  
+GET http://localhost:5500/api/beaches?region=מרכז
+Authorization: Bearer {{userToken}}
+
+### Test דרום region after creating data
+GET http://localhost:5500/api/beaches?region=דרום
+Authorization: Bearer {{userToken}}
+
+### Test all beaches (should include beach without region)
+GET http://localhost:5500/api/beaches
+Authorization: Bearer {{userToken}}

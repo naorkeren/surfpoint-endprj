@@ -1,0 +1,169 @@
+### Favourites API Testing
+### Test the complete favourites workflow with notification integration
+
+### 1. Get all beaches (to find a beach ID)
+GET http://localhost:5500/api/beaches
+Authorization: Bearer {{userToken}}
+
+### 2. Test POST favourites - First time (should return 201)
+POST http://localhost:5500/api/favourites
+Authorization: Bearer {{userToken}}
+Content-Type: application/json
+
+{
+  "beachId": "{{beachId}}"
+}
+
+### 3. Test POST favourites - Second time (should return 200, idempotent)
+POST http://localhost:5500/api/favourites
+Authorization: Bearer {{userToken}}
+Content-Type: application/json
+
+{
+  "beachId": "{{beachId}}"
+}
+
+### 4. Test POST favourites - Invalid beach ID
+POST http://localhost:5500/api/favourites
+Authorization: Bearer {{userToken}}
+Content-Type: application/json
+
+{
+  "beachId": "invalid_beach_id"
+}
+
+### 5. Test POST favourites - Non-existent beach ID
+POST http://localhost:5500/api/favourites
+Authorization: Bearer {{userToken}}
+Content-Type: application/json
+
+{
+  "beachId": "507f1f77bcf86cd799439011"
+}
+
+### 6. Get user's favourites (should show enhanced data)
+GET http://localhost:5500/api/favourites
+Authorization: Bearer {{userToken}}
+
+### 7. Set user preferences for notifications
+PUT http://localhost:5500/api/users/me
+Authorization: Bearer {{userToken}}
+Content-Type: application/json
+
+{
+  "preferences": {
+    "waveHeight": {
+      "min": 0.5,
+      "max": 2.0
+    },
+    "windSpeedMax": 25,
+    "temperature": {
+      "min": 18,
+      "max": 28
+    }
+  }
+}
+
+### 8. Create matching forecast (as admin) - should trigger notification to users with this beach in favourites
+POST http://localhost:5500/api/forecasts
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "beachId": "{{beachId}}",
+  "waveHeight": 1.2,
+  "windSpeed": 20,
+  "temperature": 22,
+  "hourBlockStart": 15,
+  "forecastDate": "2024-12-03T15:00:00Z"
+}
+
+### 9. Check if notification was created
+GET http://localhost:5500/api/notifications?limit=5
+Authorization: Bearer {{userToken}}
+
+### 10. Create non-matching forecast - should NOT trigger notification
+POST http://localhost:5500/api/forecasts
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "beachId": "{{beachId}}",
+  "waveHeight": 3.5,
+  "windSpeed": 40,
+  "temperature": 35,
+  "hourBlockStart": 16,
+  "forecastDate": "2024-12-03T16:00:00Z"
+}
+
+### 11. Verify no new notification was created (should be same count as step 9)
+GET http://localhost:5500/api/notifications/unread-count
+Authorization: Bearer {{userToken}}
+
+### 12. Remove beach from favourites
+DELETE http://localhost:5500/api/favourites/{{beachId}}
+Authorization: Bearer {{userToken}}
+
+### 13. Verify favourites list is updated
+GET http://localhost:5500/api/favourites
+Authorization: Bearer {{userToken}}
+
+### 14. Create another matching forecast - should NOT trigger notification (not in favourites anymore)
+POST http://localhost:5500/api/forecasts
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "beachId": "{{beachId}}",
+  "waveHeight": 1.0,
+  "windSpeed": 15,
+  "temperature": 20,
+  "hourBlockStart": 17,
+  "forecastDate": "2024-12-03T17:00:00Z"
+}
+
+### 15. Verify no new notification (should be same as step 11)
+GET http://localhost:5500/api/notifications/unread-count
+Authorization: Bearer {{userToken}}
+
+### 16. Add beach back to favourites (for testing idempotent again)
+POST http://localhost:5500/api/favourites
+Authorization: Bearer {{userToken}}
+Content-Type: application/json
+
+{
+  "beachId": "{{beachId}}"
+}
+
+### Test multiple beaches workflow
+
+### 17. Add second beach to favourites
+POST http://localhost:5500/api/favourites
+Authorization: Bearer {{userToken}}
+Content-Type: application/json
+
+{
+  "beachId": "{{secondBeachId}}"
+}
+
+### 18. Create forecasts for multiple beaches
+POST http://localhost:5500/api/forecasts
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "beachId": "{{secondBeachId}}",
+  "waveHeight": 1.8,
+  "windSpeed": 22,
+  "temperature": 24,
+  "hourBlockStart": 18,
+  "forecastDate": "2024-12-03T18:00:00Z"
+}
+
+### 19. Check notifications for multiple beaches
+GET http://localhost:5500/api/notifications?limit=10
+Authorization: Bearer {{userToken}}
+
+### 20. Final favourites check
+GET http://localhost:5500/api/favourites
+Authorization: Bearer {{userToken}}
